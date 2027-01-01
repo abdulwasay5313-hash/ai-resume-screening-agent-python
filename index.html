@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <title>Shortlist — Resume screening workspace</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Shortlist home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>shortlist<span class="brand-period">.</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav>
+          <a class="nav-link active" href="#screening"><span class="nav-icon" aria-hidden="true">▦</span>Screening</a>
+          <a class="nav-link" href="#candidates"><span class="nav-icon" aria-hidden="true">♙</span>Candidates</a>
+          <a class="nav-link" href="#criteria"><span class="nav-icon" aria-hidden="true">☷</span>Job criteria</a>
+        </nav>
+        <div class="sidebar-note">
+          <span class="privacy-icon" aria-hidden="true">◈</span>
+          <strong>Private by design</strong>
+          <p>Resume text stays in this browser. Nothing is uploaded or saved.</p>
+        </div>
+        <div class="sidebar-footer"><span class="status-dot"></span>Local screening workspace</div>
+      </aside>
+
+      <main id="screening" class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Hiring</span><span class="crumb-separator">/</span><strong>Resume screening</strong></div>
+          <span class="local-badge"><span class="status-dot"></span>Private session</span>
+        </header>
+
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">RECRUITER WORKSPACE</p>
+            <h1>Resume screening</h1>
+            <p class="page-subtitle">Screen every candidate against the same job-related rubric.</p>
+          </div>
+          <button id="load-example" class="button button-secondary" type="button"><span aria-hidden="true">✳</span> Load example</button>
+        </section>
+
+        <div class="notice" role="note">
+          <span class="notice-icon" aria-hidden="true">ⓘ</span>
+          <p><strong>Decision support, not a hiring decision.</strong> Personal details are stripped from resume text before scoring. Scores use job-related evidence only; HR makes every final decision.</p>
+        </div>
+
+        <section id="criteria" class="panel criteria-panel" aria-labelledby="criteria-title">
+          <div class="panel-heading">
+            <div class="section-title">
+              <span class="step-number">01</span>
+              <div><h2 id="criteria-title">Set the job criteria</h2><p>Provide the posting and HR recipient, then review the extracted requirements.</p></div>
+            </div>
+            <button id="extract-criteria" class="text-button" type="button">Extract from job post <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="job-meta-grid">
+            <div class="field">
+              <label class="field-label" for="job-title">JOB TITLE <span class="required-label">Required</span></label>
+              <input id="job-title" type="text" maxlength="120" placeholder="e.g. Product Data Analyst">
+            </div>
+            <div class="field">
+              <label class="field-label" for="hr-email">HR RECIPIENT EMAIL <span class="required-label">Required</span></label>
+              <input id="hr-email" type="email" maxlength="254" placeholder="hr@example.com" autocomplete="email">
+            </div>
+          </div>
+          <label class="field-label" for="job-posting">JOB POSTING <span class="required-label">Required</span></label>
+          <textarea id="job-posting" class="job-posting" rows="3" placeholder="Paste the job description here. Use “Extract from job post” to suggest skills, experience, and education requirements."></textarea>
+          <div class="criteria-grid">
+            <div class="field">
+              <label class="field-label" for="required-skills">REQUIRED SKILLS <span class="weight-label">40 pts</span></label>
+              <textarea id="required-skills" rows="3" placeholder="e.g. Python, SQL, data analysis"></textarea>
+              <span class="field-hint">Separate skills with commas or new lines.</span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="preferred-skills">PREFERRED SKILLS <span class="weight-label">10 pts*</span></label>
+              <textarea id="preferred-skills" rows="3" placeholder="e.g. Tableau, AWS"></textarea>
+              <span class="field-hint">Nice-to-have skills add points.</span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="minimum-years">MINIMUM RELEVANT EXPERIENCE <span class="weight-label">30 pts</span></label>
+              <div class="number-input"><input id="minimum-years" type="number" min="0" max="60" step="1" placeholder="e.g. 3"><span>years</span></div>
+              <span class="field-hint">Compared with years stated in the resume.</span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="education-requirement">EDUCATION MINIMUM <span class="weight-label">15 pts*</span></label>
+              <select id="education-requirement">
+                <option value="">No minimum education</option>
+                <option value="high-school">High school</option>
+                <option value="associate">Associate degree</option>
+                <option value="bachelor">Bachelor's degree</option>
+                <option value="master">Master's degree</option>
+                <option value="doctorate">Doctorate</option>
+              </select>
+              <span class="field-hint">Candidates meeting or exceeding the level receive credit.</span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="required-certifications">REQUIRED CERTIFICATIONS <span class="weight-label">15 pts*</span></label>
+              <textarea id="required-certifications" rows="3" placeholder="e.g. PMP, CPA"></textarea>
+              <span class="field-hint">Separate certifications with commas or new lines.</span>
+            </div>
+          </div>
+          <p class="criteria-footnote">* Education and certification requirements share 15 points. The full rubric is normalized to 100 when a category has no stated requirement.</p>
+        </section>
+
+        <section id="candidates" class="panel candidates-panel" aria-labelledby="candidates-title">
+          <div class="panel-heading">
+            <div class="section-title">
+              <span class="step-number">02</span>
+              <div><h2 id="candidates-title">Add candidates</h2><p>Paste resume text or upload plain-text .txt and .md files.</p></div>
+            </div>
+            <label class="button button-secondary upload-button" for="resume-files"><span aria-hidden="true">↑</span> Upload resumes</label>
+            <input id="resume-files" type="file" accept=".txt,.md,text/plain,text/markdown" multiple hidden>
+          </div>
+          <div class="candidate-entry">
+            <div class="field candidate-name-field">
+              <label class="field-label" for="candidate-name">CANDIDATE NAME OR ID</label>
+              <input id="candidate-name" type="text" maxlength="100" placeholder="e.g. Candidate 01">
+            </div>
+            <div class="field resume-field">
+              <label class="field-label" for="resume-text">RESUME TEXT</label>
+              <textarea id="resume-text" rows="4" placeholder="Paste resume text here. Only stated skills, experience, and education are used for scoring."></textarea>
+            </div>
+            <button id="add-candidate" class="button button-primary add-button" type="button"><span aria-hidden="true">＋</span> Add candidate</button>
+          </div>
+          <p class="upload-hint">PDF or DOCX? Copy the resume text and paste it here. Files are read locally and are not uploaded.</p>
+          <div id="candidate-count" class="candidate-count">No candidates added yet</div>
+        </section>
+
+        <section class="results-section" aria-labelledby="results-title">
+          <div class="results-heading">
+            <div class="section-title">
+              <span class="step-number">03</span>
+              <div><h2 id="results-title">Ranked shortlist</h2><p>Scores are calculated from the evidence found in each resume.</p></div>
+            </div>
+            <div class="result-actions">
+              <button id="screen-candidates" class="button button-secondary" type="button"><span aria-hidden="true">◎</span> Screen candidates</button>
+              <button id="copy-shortlist" class="button button-secondary" type="button" disabled><span aria-hidden="true">▣</span> Copy report</button>
+              <button id="email-shortlist" class="button button-primary" type="button" disabled><span aria-hidden="true">↗</span> Email report</button>
+            </div>
+          </div>
+          <div class="summary-strip">
+            <div><span class="summary-number" id="total-candidates">0</span><span class="summary-label">Screened</span></div>
+            <span class="summary-divider"></span>
+            <div><span class="summary-number" id="qualified-candidates">0</span><span class="summary-label">Strong fits</span></div>
+            <span class="summary-note">Recommendations only. HR makes the final decision.</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">RANK</th><th scope="col">CANDIDATE</th><th scope="col">SCORE</th><th scope="col">TIER</th><th scope="col">MATCHED SKILLS</th><th scope="col">MISSING SKILLS</th><th scope="col"><span class="visually-hidden">Remove</span></th></tr></thead>
+              <tbody id="results-body">
+                <tr class="empty-row"><td colspan="7"><span class="empty-icon" aria-hidden="true">⌕</span><strong>Your ranked report will appear here</strong><span>Provide a job title, posting, HR email, and at least one resume, then screen candidates.</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="candidate-details" class="candidate-details"></div>
+          <p class="rubric-footnote">Rubric: required skills 40 · relevant experience 30 · education/certifications 15 · preferred skills/impact 15. Tiers: Strong Fit 80–100 · Partial Fit 60–79 · Low Fit below 60. Missing requirement categories are excluded and remaining weights normalized.</p>
+        </section>
+
+        <footer class="page-footer">
+          <span>Shortlist <span aria-hidden="true">·</span> Evidence-based screening</span>
+          <span>Review decisions with a qualified human recruiter.</span>
+        </footer>
+      </main>
+    </div>
+    <dialog id="email-preview" class="email-dialog" aria-labelledby="email-preview-title">
+      <form method="dialog" class="email-dialog-content">
+        <div class="email-dialog-heading">
+          <div><p class="eyebrow">RECRUITER EMAIL</p><h2 id="email-preview-title">Review your email draft</h2></div>
+          <button class="dialog-close" value="cancel" aria-label="Close preview">×</button>
+        </div>
+        <label class="field-label" for="email-to">TO</label>
+        <input id="email-to" type="email" readonly>
+        <label class="field-label" for="email-subject">SUBJECT</label>
+        <input id="email-subject" type="text" readonly>
+        <label class="field-label email-body-label" for="email-body">COMPLETE EMAIL BODY</label>
+        <textarea id="email-body" rows="16" readonly></textarea>
+        <p class="email-preview-note">No email tool is connected. Review this complete draft, then open it in your email app. Nothing is sent automatically.</p>
+        <div class="email-dialog-actions">
+          <button id="copy-email-draft" class="button button-secondary" type="button">Copy complete draft</button>
+          <button id="open-email-app" class="button button-primary" type="button">Open in email app</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="live-message" class="visually-hidden" role="status" aria-live="polite"></div>
+  </body>
+</html>
